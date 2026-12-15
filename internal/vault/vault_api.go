@@ -190,7 +190,7 @@ func (c *VaultApi) DeleteSecret(secretPath string) error {
 		return fmt.Errorf("unable to read secret's metadata: %w", err)
 	}
 
-	// List all secret's version to be deleted
+	// List all secret's versions to be deleted
 	versionsToDelete := make([]int, 0)
 	for k, v := range metadata.Versions {
 		if v.DeletionTime != "" {

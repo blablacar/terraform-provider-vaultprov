@@ -64,7 +64,7 @@ func (p *vaultSecretProvider) Schema(ctx context.Context, req provider.SchemaReq
 			},
 			"token": schema.StringAttribute{
 				Optional:            true,
-				MarkdownDescription: "Vault token that will be used by Terraform to authenticate. For debug purpose only. For production, use the `auth` attributes",
+				MarkdownDescription: "Vault token that will be used by Terraform to authenticate. For debug purposes only. For production, use the `auth` attributes",
 			},
 			"auth": schema.SingleNestedAttribute{
 				Attributes: map[string]schema.Attribute{
@@ -84,7 +84,7 @@ func (p *vaultSecretProvider) Schema(ctx context.Context, req provider.SchemaReq
 				Optional: true,
 			},
 		},
-		MarkdownDescription: "A provider to generate secrets and have them stored directly into Vault without any copy in the Terraform State.  Once the secret has been generated, its value only exist into Vault. Terraform will not track any change in the value, only in the secret attribute (`metadata`, etc.`).",
+		MarkdownDescription: "A provider to generate secrets and have them stored directly into Vault without any copy in the Terraform State.  Once the secret has been generated, its value only exists in Vault. Terraform will not track any change in the value, only in the secret attribute (`metadata`, etc.`).",
 	}
 }
 
@@ -156,7 +156,7 @@ func setupVaultClientAuth(client *vault.Client, authConf *providerAuthModel) err
 	}
 
 	if authInfo == nil {
-		return fmt.Errorf("not auth info returned for kubernetes auth with role %s and err : %s", role, err)
+		return fmt.Errorf("no auth info returned for kubernetes auth with role %s and err : %s", role, err)
 	}
 
 	if authInfo.Auth == nil || authInfo.Auth.ClientToken == "" {
